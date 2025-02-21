@@ -1,0 +1,201 @@
+# A Domain Splitting method for the acoustic wave equation
+
+This code was used for the numerical experiments in the paper
+
+> A DOMAIN SPLITTING METHOD FOR THE ACOUSTIC WAVE
+EQUATION
+>
+> By T. Buchholz, M. Hochbruck
+
+This software is published in accordance with the guidelines for safeguarding good research practice and thus serves to reproduce the experiments in the above-mentioned publication. 
+
+## Description
+
+Within this project we constructed, analyzed and implemented a non-iterative domain decomposition time-integrator for the linear wave equation in first order formulation on a polygonal bounded domain.
+
+[![Pipeline](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/master/pipeline.svg)](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave.gitlab-ci.yml)
+
+![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/master/coverage.svg?job=test-coverage-v0.9)
+
+
+The pipeline is testing with dolfinx=0.9.0.post1 (current latest stable).
+
+## Requirements
+
+The code is written in python3 and uses the software packages
+    
+*   [FEniCSx](https://fenicsproject.org/), Version 0.9.0
+*   [petsc4py](petsc=3.22.2), Version 3.22.2
+*   [gmsh](https://gmsh.info/), Version 4.13.1
+*   [h5py](https://www.h5py.org/), Version 3.12.1
+*   [pyvista](https://pyvista.org/), Version 0.44.2
+*   [pandas](https://pandas.pydata.org/), Version 2.2.3
+
+
+and the usual scientific software stack (numpy, scipy, matplotlib ...). Any reasonable new distribution works. 
+
+For convenience, we provide a reproduction environment via [conda-forge](https://conda-forge.org/). For that, please consider the installation instructions in:
+
+*  Install.md
+
+For alternative installation paths see https://github.com/FEniCS/dolfinx
+
+- e.g. binary installation for Ubuntu
+- or building from source (not recommended)
+
+To render plots of two-dimensional solutions (see, e.g. Figure 4) with `pyvista`, make sure to also satisfy it's dependencies. For example for running in an [headless mode](https://docs.pyvista.org/getting-started/installation#running-on-ci-services) you will need `libgl1-mesa-dev` and `xvfb` to be installed. For the installation of these packages we refer to [pyvista](https://docs.pyvista.org/getting-started/installation).
+
+
+#### Optional dependencies
+For the creation of `.tex` files make sure to have a working latex installation and the package 
+*   [tikzplotlib](https://pypi.org/project/tikzplotlib/), Version 0.10.1
+ installed in your environment. As [tikzplotlib](https://pypi.org/project/tikzplotlib/) is currently not compatible with matplotlib version >= 3.6.0, we decided to make it an optional dependency.
+
+## Reproduction
+
+**Note that some of the experiments are computationally rather costly and we recommend to run the calculations on a server/cluster node.**
+
+### Figure 1:
+The images are purely produced with tikz. The files can be found in `results/Figure1`.
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure1/figure1b.svg">
+    <img src="./results/Figure1/figure1a.svg">
+</details>
+
+### Figure 2:
+The script is executed with the commands
+```bash
+    python3 scripts/figure2.py
+```
+The script produces a plot in `results/Figure2/figure2.pdf` with initial values.
+Moreover, if allowed by the installed modules (see section optional dependencies), the `.tex` file `results/Figure2/figure2.tex` is produced.
+ 
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure2/figure2.svg">
+</details>
+
+### Figure 3:
+#### Figure 3a: 
+The script is executed with the commands
+```bash
+    python3 scripts/figure3a.py
+```
+The script produces many plots in `results/Figure3` each giving a single convergence line. Next to the pictures the data is also provided in form of `.csv` files.
+Moreover, if allowed by the installed modules, the corresponding `.tex` files are also provided.
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure3/series::TimeIntegrator=leapfrog::problem=125::c=c_0::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=8::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=CrankNicolson::problem=125::c=c_205::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=8::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_410::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=1::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_1255::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=4::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_2100::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=8::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_2945::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=12::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_3790::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=16::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_4635::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=20::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_5480::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=24::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_6325::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=32::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/series::TimeIntegrator=DomainSplitting::problem=125::c=c_7170::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=40::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+    <img src="./results/Figure3/TimeIntegrator=DomainSplitting::problem=125::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+</details>
+
+#### Figure 3b: 
+The script is executed with the commands
+```bash
+    python3 scripts/figure3b.py
+```
+The script produces the plot `results/Figure3/Todo.pdf`.
+Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provided. 
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure3/series::problem=125::c=c_0::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::ell=8::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0.svg">
+</details>
+
+#### Figure 3c: 
+The script is executed with the commands
+```bash
+    python3 scripts/figure3c.py
+```
+The script produces a plot in `results/Figure3/test_ell` depicting the maximal stable $\\tau$ depending on the overlap parameter $\\ell$. Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provided within the same folder. 
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure3/test_ell/TimeIntegrator=DomainSplitting::problem=125::domain=DS_1D_2SD_distorted::a=0.0::b=1.0::h=0.0005::distortion=0.0001::sd=FEM_ml::fem=Lagrange-deg1::T=5.0::TAU_MAX.svg">
+</details>
+
+
+### Figure 4:
+The script is executed with the commands
+```bash
+    python3 scripts/figure4.py
+```
+The script produces some plots in `results/Figure4/` showing the exact solution.
+
+If you want to run `pyvista` in an [headless mode](https://docs.pyvista.org/getting-started/installation#running-on-ci-services) you will need `libgl1-mesa-dev` and `xvfb` to be installed. For the installation of these packages we refer to [pyvista](https://docs.pyvista.org/getting-started/installation).
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure4/u000.png">
+    <img src="./results/Figure4/u001.png">
+    <img src="./results/Figure4/u002.png">
+    <img src="./results/Figure4/u003.png">
+    <img src="./results/Figure4/u004.png">
+    <img src="./results/Figure4/u005.png">
+    <img src="./results/Figure4/u006.png">
+    <img src="./results/Figure4/u007.png">
+    <img src="./results/Figure4/u008.png">
+    <img src="./results/Figure4/u000_cbar.svg">
+</details>
+
+### Figure 5:
+The script is executed with the commands
+```bash
+    python3 scripts/figure5.py
+```
+The script produces many plots in `results/Figure5/` each giving a single convergence line.
+Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provided. 
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure5/series::TimeIntegrator=leapfrog::problem=223::c=c_0::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=CrankNicolson::problem=223::c=c_52::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=4::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=4::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=16::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=16::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+</details>
+
+### Figure 6:
+The script is executed with the commands
+```bash
+    python3 scripts/figure6.py
+```
+The script produces many plots in `results/Figure6/` each giving a single convergence line.
+Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provided. 
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure6/series::TimeIntegrator=leapfrog::problem=223::c=c_0::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=CrankNicolson::problem=223::c=c_52::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::c=c_104::domain=DS_2D_2SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=2::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::c=c_104::domain=DS_2D_2x2SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=2::M=2::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::c=c_104::domain=DS_2D_4SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_3x3SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=3::M=3::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x2SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=2::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_4x4SD_cross_SQUARE_linFEM::a=0.0::b=1.0::h=0.001::ell=8::N=4::M=4::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_8SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=8::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_10SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=10::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_16SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=16::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+    <img src="./results/Figure6/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_20SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=20::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
+</details>
+
+
+
+## Acknowledgments
+This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research
+Foundation) — Project-ID 258734477 — CRC 1173.
+
+<!-- ### .pdf to .svg conversion
+is possible via inkscape: 
+`for d in *.pdf ; do inkscape --without-gui --file=$d --export-plain-svg=${d%.*}.svg ; done` -->
+
+

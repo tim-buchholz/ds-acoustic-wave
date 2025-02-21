@@ -1,0 +1,89 @@
+stages:
+  - test
+
+.test_template_latest:
+  stage: test
+  image:
+    name: dolfinx/dolfinx:latest
+    entrypoint: [""]
+  cache:
+    - key: ${CI_PROJECT_ID}-${CI_COMMIT_REF_SLUG}-${CI_JOB_NAME_SLUG}
+      fallback_keys:
+        - cache-$CI_DEFAULT_BRANCH
+        - cache-default
+      paths:
+        - .cache/
+
+.test_template_v0.9:
+  extends: .test_template_latest
+  image:
+    name: dolfinx/dolfinx:v0.9.0r1
+    entrypoint: [""]
+  cache:
+    - key: cache-$CI_COMMIT_REF_SLUG
+      fallback_keys:
+        - cache-$CI_DEFAULT_BRANCH
+        - cache-default
+      paths:
+        - .cache/
+
+### Tests für lates ###
+test-unittest-v0.9:
+  extends: .test_template_v0.9
+  script:
+    - echo "Starting unit tests"
+    - ls -al
+    - echo "Test code"
+    - pytest tests/unit_tests.py
+
+test-tutorialtest-v0.9:
+  extends: .test_template_v0.9
+  script:
+    - echo "Starting tests against FEniCSx tutorial"
+    - ls -al
+    - echo "Test code against https://jsdokken.com/dolfinx-tutorial/index.html"
+    - pytest tests/tutorial_tests.py
+
+test-integrationtest-v0.9:
+  extends: .test_template_v0.9
+  script:
+    - echo "Starting time-integration tests (simple local and global time convergence)"
+    - ls -al
+    - pytest tests/integration_tests.py
+
+test-spaceconvergence-v0.9:
+  extends: .test_template_v0.9
+  script:
+    - echo "Starting space convergence tests"
+    - ls -al
+    - pytest tests/space_convergence_tests.py
+
+test-DG-v0.9:
+  extends: .test_template_v0.9
+  script:
+    - echo "Starting tests on DG discretizations"
+    - ls -al
+    - pytest tests/test_DG.py
+
+# test coverage
+test-coverage-v0.9:
+  extends: .test_template_v0.9
+  script:
+    # - echo "Installing pytest-cov"
+    # - pip3 install pytest-cov
+    - echo "Installing pytest"
+    - pip3 install pytest
+    - echo "Installing coverage"
+    - pip3 install coverage
+    - echo "Starting unit tests"
+    - ls -al
+    - echo "Test code"
+    # - pytest --cov=src --cov-report term --cov-report xml:coverage.xml tests/unit_tests.py tests/tutorial_tests.py tests/integration_tests.py tests/space_convergence_tests.py #tests/test_DG.py
+    - coverage run -a --source=src -m pytest -v tests/unit_tests.py tests/tutorial_tests.py tests/integration_tests.py tests/space_convergence_tests.py && coverage run -a --source=src -m pytest -v tests/test_DG.py && coverage report -m && coverage xml
+    - echo "Testing done"
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml

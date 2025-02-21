@@ -1,0 +1,66 @@
+\documentclass[tikz,border=2cm]{standalone}
+\newcommand{\fulldomain}{\Omega}
+\newcommand{\dfulldomain}{\partial \fulldomain}
+\newcommand{\fulldomainc}{\overline{\fulldomain}}
+\newcommand{\D}{\Theta}
+\newcommand{\dD}{\partial \D}
+\newcommand{\Dc}{\overline{\D}}
+\newcommand{\SD}[1]{\fulldomain_{#1}}
+\newcommand{\dSD}[1]{\partial \SD{#1}}
+\newcommand{\SDc}[1]{\overline{\fulldomain}_{#1}}
+\newcommand{\dSDc}[1]{\partial \SDc{#1}}
+\newcommand{\SDov}[1]{\fulldomain_{#1}^{\ov}}
+\newcommand{\dSDov}[1]{\partial \SDov{#1}}
+\newcommand{\SDovc}[1]{\overline{\fulldomain}_{#1}^{\ov}}
+\newcommand{\dSDovc}[1]{\partial \SDovc{#1}}
+\newcommand{\numberSD}{N}
+\begin{document}
+	\begin{tikzpicture}[scale=0.26] 
+				\def\maxX{20}
+				\def\maxY{20}
+				\def\ELL{3}
+
+				\definecolor{colorSD1}{RGB}{0,0,103}
+				\definecolor{colorSD2}{RGB}{0,184,208}
+				\definecolor{colorSD3}{RGB}{226,199,0}
+				\definecolor{colorSD4}{RGB}{113,0,0}
+
+				\draw[draw=colorSD1, fill=colorSD1,opacity = 0.5] (0,0) rectangle (\maxX*0.5,\maxY*0.5);
+				\draw[draw=colorSD2, fill=colorSD2,opacity = 0.5] (0,\maxY*0.5) rectangle (\maxX*0.5,\maxY);
+				\draw[draw=colorSD3, fill=colorSD3,opacity = 0.5] (\maxX*0.5,0) rectangle (\maxX,\maxY*0.5);
+				\draw[draw=colorSD4, fill=colorSD4,opacity = 0.5] (\maxX*0.5,\maxY*0.5) rectangle (\maxX,\maxY);
+				%% Grid 
+				\def\opa{0.25}
+			
+				\draw[line width=1pt] (0,0) rectangle (\maxX,\maxY);
+				\foreach \x in {0,1,...,\maxX}{
+						\draw[opacity=\opa] (\x,0) -- (\x,\maxY);
+					}
+				%
+				\foreach \y in {0,1,...,\maxY}{
+						\draw[opacity=\opa] (0,\y) -- (\maxX,\y);
+					}
+				%
+				\foreach \x in {1,...,\maxX}{
+						\foreach \y in {1,...,\maxY}
+						\draw[opacity=\opa] (\x,\y) -- (\x-1,\y-1);
+					}
+				%
+				\draw[line width=2pt,opacity=\opa] (\maxX*0.5,0) -- (\maxX*0.5,\maxY);
+				\draw[line width=2pt,opacity=\opa] (0,\maxY*0.5) -- (\maxX,\maxY*0.5);
+				%% Omega_1_delta
+				\draw[draw=colorSD1, line width=0.5, fill=colorSD1, opacity = 0.4] (0,0) rectangle (\maxX*0.5+\ELL,\maxY*0.5+\ELL);
+				\node[circle,draw=colorSD1,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.25+\ELL*0.5,\maxY*0.25+\ELL*0.5) {$ \Omega_1^{\delta} $};
+				%% Omega_2 ,.. \Omega 4
+				\node[circle,draw=colorSD1,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.75,\maxY*0.25) {$ \Omega_2 $};
+				\node[circle,draw=colorSD1,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.25,\maxY*0.75) {$ \Omega_3 $};
+				\node[circle,draw=colorSD1,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.75,\maxY*0.75) {$ \Omega_4 $};
+				%% Gamma_1_delta
+				\draw[color=colorSD1,line width = 2.5] (0.05,\maxY*0.5+\ELL) -- (\maxX*0.5+\ELL,\maxY*0.5+\ELL);
+				\draw[color=colorSD1,line width = 2.5] (\maxX*0.5+\ELL,0.05) -- (\maxX*0.5+\ELL,\maxY*0.5+\ELL);
+				% \node[circle,draw=colorSD1,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.5+\ELL,\maxY*0.25+\ELL*0.5) {$ \Gamma_1^{\delta} $};
+				%% delta
+				\node[circle,draw=white,text=black,fill=white,fill opacity=0.75,inner sep = 0.5mm,scale=1.] at (\maxX*0.25+\ELL*0.5+0.5,\maxY*0.5+\ELL*0.5) {$ \delta $};
+				\draw[<->,color=black!30!white,line width = 1.] (\maxX*0.25+0.5,\maxY*0.5) -- (\maxX*0.25+0.5,\maxY*0.5+\ELL);
+	\end{tikzpicture}
+\end{document}

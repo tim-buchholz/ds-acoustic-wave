@@ -1,0 +1,97 @@
+\documentclass[tikz,border=2cm]{standalone}
+\newcommand{\fulldomain}{\Omega}
+\newcommand{\dfulldomain}{\partial \fulldomain}
+\newcommand{\fulldomainc}{\overline{\fulldomain}}
+\newcommand{\D}{\Theta}
+\newcommand{\dD}{\partial \D}
+\newcommand{\Dc}{\overline{\D}}
+\newcommand{\SD}[1]{\fulldomain_{#1}}
+\newcommand{\dSD}[1]{\partial \SD{#1}}
+\newcommand{\SDc}[1]{\overline{\fulldomain}_{#1}}
+\newcommand{\dSDc}[1]{\partial \SDc{#1}}
+\newcommand{\SDov}[1]{\fulldomain_{#1}^{\ov}}
+\newcommand{\dSDov}[1]{\partial \SDov{#1}}
+\newcommand{\SDovc}[1]{\overline{\fulldomain}_{#1}^{\ov}}
+\newcommand{\dSDovc}[1]{\partial \SDovc{#1}}
+\newcommand{\numberSD}{N}
+\usetikzlibrary{patterns}
+\begin{document}
+%
+\makeatletter
+\pgfdeclarepatternformonly[\LineSpace]{my north east lines}{\pgfqpoint{-1pt}{-1pt}}{\pgfqpoint{\LineSpace}{\LineSpace}}{\pgfqpoint{\LineSpace}{\LineSpace}}%
+{
+	\pgfsetcolor{\tikz@pattern@color}
+	\pgfsetlinewidth{0.4pt}
+	\pgfpathmoveto{\pgfqpoint{0pt}{0pt}}
+	\pgfpathlineto{\pgfqpoint{\LineSpace}{\LineSpace}}
+	\pgfusepath{stroke}
+}
+%
+\pgfdeclarepatternformonly[\LineSpace]{my north west lines}{\pgfqpoint{-1pt}{-1pt}}{\pgfqpoint{\LineSpace}{\LineSpace}}{\pgfqpoint{\LineSpace}{\LineSpace}}%
+{
+	\pgfsetcolor{\tikz@pattern@color}
+	\pgfsetlinewidth{0.4pt}
+	\pgfpathmoveto{\pgfqpoint{0pt}{\LineSpace}}
+	\pgfpathlineto{\pgfqpoint{\LineSpace}{-0.1pt}}
+	\pgfusepath{stroke}
+}
+\makeatother
+%
+\newdimen\LineSpace
+\tikzset{
+	line space/.code={\LineSpace=#1},
+	line space=9pt  % change here for density
+}
+\newcommand{\myheight}{2}
+\newcommand{\leftSD}{(0,0.0) rectangle (2.5,\myheight)}
+\newcommand{\rightSD}{(2.5,0.0) rectangle (5,\myheight)}
+
+\begin{tikzpicture}[scale=1.25]
+    \draw[line width = 0.3mm,red] \leftSD;
+    \draw[line width = 0.3mm,blue] \rightSD;
+    \draw[line width = 0.3mm,white] (2.5,0) -- (2.5,\myheight);
+    
+
+    \begin{scope}
+    \clip\leftSD;
+    \fill[pattern={my north east lines}, pattern color={red}] \leftSD;
+    \end{scope}
+    \begin{scope}
+    \clip\rightSD;
+    \fill[pattern={my north west lines}, pattern color={blue}] \rightSD;
+    \end{scope}
+	
+	\draw[line width = 0.4mm,dashed] (2.5,0) -- (2.5,\myheight);
+    \draw[line width = 0.3mm,black] (0,0.0) rectangle (5,\myheight);
+
+    \node[circle,draw=none,text=black,fill=white, inner sep = 0.3mm] (c) at (1.0,0.5*\myheight) {$ \Omega_1 $};
+    \node[circle,draw=none,text=black,fill=white,inner sep = 0.3mm] (c) at (4.0,0.5*\myheight) {$ \Omega_2 $};
+
+    \renewcommand{\leftSD}{(0.0,-\myheight - 0.1) rectangle (3,-0.1)}
+    \renewcommand{\rightSD}{(2,-\myheight -0.1) rectangle (5,-0.1)}
+    \begin{scope}
+      \clip\leftSD;
+      \fill[pattern={my north east lines}, pattern color={red}] \leftSD;
+    \end{scope}
+    \begin{scope}
+      \clip\rightSD;
+      \fill[pattern={my north west lines}, pattern color={blue}] \rightSD;
+    \end{scope}
+  
+  
+    \draw[line width = 0.3mm,red] (0,-\myheight - 0.1) rectangle (3,-0.1);
+    \draw[line width = 0.4mm,dashed] (2.5,-\myheight - 0.1) -- (2.5,-0.1);
+    \draw[line width = 0.3mm,blue] (2,-\myheight - 0.1) rectangle (5,-0.1);
+    \draw[line width = 0.3mm,black] (0,-\myheight - 0.1) rectangle (5,-0.1);
+    \draw[line width = 0.4mm, black!30!white] (2.5,1.73 -\myheight - 0.1) -- (3.0,1.73-\myheight - 0.1);
+    %\draw[line width = 0.25mm, black!40!white] (2,3.85) -- (2,4.05);
+    \draw[line width = 0.25mm, black!30!white] (2.5,1.68 -\myheight - 0.1) -- (2.5,1.78 -\myheight - 0.1);
+    \draw[line width = 0.25mm, black!30!white] (3,1.68 -\myheight - 0.1) -- (3,1.78-\myheight - 0.1);
+    \node[circle,draw=none,text=black,fill=white,minimum size=0.1cm,inner sep = 0.3mm] (c) at (2.725,1.58-\myheight - 0.1) {\scriptsize{$ \delta $}};
+  
+    \node[circle,draw=none,text=black,fill=white,inner sep = 0.3mm] (c) at (1.0,0.5*\myheight-\myheight - 0.1) {$ \Omega_1^{\delta} $};
+    \node[circle,draw=none,text=black,fill=white,inner sep = 0.3mm] (c) at (4.0,0.5*\myheight-\myheight - 0.1) {$ \Omega_2^{\delta} $};
+  
+  \end{tikzpicture}
+%
+\end{document}
