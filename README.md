@@ -13,9 +13,9 @@ This software is published in accordance with the guidelines for safeguarding go
 
 Within this project we constructed, analyzed and implemented a non-iterative domain decomposition time-integrator for the linear wave equation in first order formulation on a polygonal bounded domain.
 
-[![Pipeline](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/master/pipeline.svg)](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave.gitlab-ci.yml)
+[![Pipeline](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/pipeline.svg)](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave.gitlab-ci.yml)
 
-![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/master/coverage.svg?job=test-coverage-v0.9)
+![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/coverage.svg?job=test-coverage-v0.9)
 
 
 The pipeline is testing with dolfinx=0.9.0.post1 (current latest stable).
