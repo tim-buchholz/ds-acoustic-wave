@@ -54,85 +54,87 @@ check_folder(ERROR_FILE_PATH + "/" + dir_path)
 # Be aware, that in the following we will reproduce the lines one-by-one
 ###
 
-##
+# #
 # \ell = 1
-##
-csvfile1 = time_convergence_combined(
-    problem_no=125,
-    SDclass=SpaceDiscretization.FEM_ml,
-    SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
-    DSclass=DomainSplitting.DomainSplitting,
-    h=0.0005,
-    tau_max=0.01,
-    tau_min=0.0001,
-    num_taus=40,
-    T=5.0,
-    ell=1,
-    parallelize_series=True,
-)
+# #
+# csvfile1 = time_convergence_combined(
+#     problem_no=125,
+#     SDclass=SpaceDiscretization.FEM_ml,
+#     SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
+#     DSclass=DomainSplitting.DomainSplitting,
+#     h=0.0005,
+#     tau_max=0.01,
+#     tau_min=0.0001,
+#     num_taus=40,
+#     T=5.0,
+#     ell=1,
+#     parallelize_series=True,
+# )
 
-output_fileformat = ".svg"
+# output_fileformat = ".svg"
 
-combined_convergence_from_csv(
-    csv_file=csvfile1,
-    ylim=(1e-11, 1.1e1),
-    predicted_prefactor=1e1,
-    fileformat=output_fileformat,
-)
+# combined_convergence_from_csv(
+#     csv_file=csvfile1,
+#     ylim=(1e-11, 1.1e1),
+#     predicted_prefactor=1e1,
+#     fileformat=output_fileformat,
+#     print_errors=True
+# )
 
-##
-# \ell = 8
-##
-csvfile8 = time_convergence_combined(
-    problem_no=125,
-    SDclass=SpaceDiscretization.FEM_ml,
-    SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
-    DSclass=DomainSplitting.DomainSplitting,
-    h=0.0005,
-    tau_max=0.01,
-    tau_min=0.0001,
-    num_taus=40,
-    T=5.0,
-    ell=8,
-    parallelize_series=True,
-)
+# # #
+# # \ell = 8
+# # #
+# csvfile8 = time_convergence_combined(
+#     problem_no=125,
+#     SDclass=SpaceDiscretization.FEM_ml,
+#     SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
+#     DSclass=DomainSplitting.DomainSplitting,
+#     h=0.0005,
+#     tau_max=0.01,
+#     tau_min=0.0001,
+#     num_taus=40,
+#     T=5.0,
+#     ell=8,
+#     parallelize_series=True,
+# )
+# output_fileformat = ".svg"
 
-output_fileformat = ".svg"
+# combined_convergence_from_csv(
+#     csv_file=csvfile8,
+#     ylim=(1e-11, 1.1e1),
+#     predicted_prefactor=1e1,
+#     fileformat=output_fileformat,
+#     print_errors=True
+# )
+# ##
+# # \ell = 16
+# ##
+# csvfile16 = time_convergence_combined(
+#     problem_no=125,
+#     SDclass=SpaceDiscretization.FEM_ml,
+#     SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
+#     DSclass=DomainSplitting.DomainSplitting,
+#     h=0.0005,
+#     tau_max=0.01,
+#     tau_min=0.0001,
+#     num_taus=40,
+#     T=5.0,
+#     ell=16,
+#     parallelize_series=True,
+# )
 
-combined_convergence_from_csv(
-    csv_file=csvfile8,
-    ylim=(1e-11, 1.1e1),
-    predicted_prefactor=1e1,
-    fileformat=output_fileformat,
-)
-##
-# \ell = 16
-##
-csvfile16 = time_convergence_combined(
-    problem_no=125,
-    SDclass=SpaceDiscretization.FEM_ml,
-    SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
-    DSclass=DomainSplitting.DomainSplitting,
-    h=0.0005,
-    tau_max=0.01,
-    tau_min=0.0001,
-    num_taus=40,
-    T=5.0,
-    ell=16,
-    parallelize_series=True,
-)
+# output_fileformat = ".svg"
 
-output_fileformat = ".svg"
-
-combined_convergence_from_csv(
-    csv_file=csvfile16,
-    ylim=(1e-11, 1.1e1),
-    predicted_prefactor=1e1,
-    fileformat=output_fileformat,
-)
-##
-# \ell = 40
-##
+# combined_convergence_from_csv(
+#     csv_file=csvfile16,
+#     ylim=(1e-11, 1.1e1),
+#     predicted_prefactor=1e1,
+#     fileformat=output_fileformat,
+#     print_errors=True
+# )
+# ##
+# # \ell = 40
+# ##
 csvfile40 = time_convergence_combined(
     problem_no=125,
     SDclass=SpaceDiscretization.FEM_ml,
@@ -146,7 +148,6 @@ csvfile40 = time_convergence_combined(
     ell=40,
     parallelize_series=True,
 )
-
 output_fileformat = ".svg"
 
 combined_convergence_from_csv(
@@ -154,21 +155,22 @@ combined_convergence_from_csv(
     ylim=(1e-11, 1.1e1),
     predicted_prefactor=1e1,
     fileformat=output_fileformat,
+    print_errors=True
 )
 
 
-files = [
-    csvfile1,
-    rreplace(csvfile1, ".csv", output_fileformat, 1),
-    csvfile8,
-    rreplace(csvfile8, ".csv", output_fileformat, 1),
-    csvfile16,
-    rreplace(csvfile16, ".csv", output_fileformat, 1),
-    csvfile40,
-    rreplace(csvfile40, ".csv", output_fileformat, 1),
-]
+# # files = [
+# #     csvfile1,
+# #     rreplace(csvfile1, ".csv", output_fileformat, 1),
+# #     csvfile8,
+# #     rreplace(csvfile8, ".csv", output_fileformat, 1),
+# #     csvfile16,
+# #     rreplace(csvfile16, ".csv", output_fileformat, 1),
+# #     csvfile40,
+# #     rreplace(csvfile40, ".csv", output_fileformat, 1),
+# # ]
 
-move_files_to_directory(files, dir_path)
+# # move_files_to_directory(files, dir_path)
 
-if USE_TIKZ:
-    move_files_to_directory([rreplace(csvfile, ".csv", ".tex", 1)], dir_path)
+# # if USE_TIKZ:
+# #     move_files_to_directory([rreplace(csvfile, ".csv", ".tex", 1)], dir_path)

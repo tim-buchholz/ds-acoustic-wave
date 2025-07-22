@@ -200,6 +200,7 @@ def combined_convergence_from_csv(
     ylim: Tuple[Optional[float]] = (None, 1e0),
     fileformat: str = ".svg",
     plotting_dir: Optional[str] = None,
+    print_errors: bool = False
 ):
     identifier = get_identifier(csv_file)
     if x_axis is None:
@@ -230,6 +231,12 @@ def combined_convergence_from_csv(
             fillstyle="none",
             label=groupname,
         )
+        if print_errors:
+            print(groupname)
+            print("data:")
+            for i, err in enumerate(error):
+                print(group[x_axis].values[i],end="    ")
+                print(err)
         values_x_axis = group[x_axis].values
 
     plt.loglog(
