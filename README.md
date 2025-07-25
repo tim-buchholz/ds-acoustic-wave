@@ -2,8 +2,7 @@
 
 This code was used for the numerical experiments in the paper
 
-> A DOMAIN SPLITTING METHOD FOR THE ACOUSTIC WAVE
-EQUATION
+> A non-iterative domain decomposition time integrator for linear wave equations
 >
 > By T. Buchholz, M. Hochbruck
 
