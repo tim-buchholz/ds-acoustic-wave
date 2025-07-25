@@ -1,4 +1,4 @@
-# A Domain Splitting method for the acoustic wave equation
+# A non-iterative domain decomposition time integrator for linear wave equations
 
 This code was used for the numerical experiments in the paper
 
