@@ -42,7 +42,7 @@ For alternative installation paths see https://github.com/FEniCS/dolfinx
 - e.g. binary installation for Ubuntu
 - or building from source (not recommended)
 
-To render plots of two-dimensional solutions (see, e.g. Figure 4) with `pyvista`, make sure to also satisfy it's dependencies. For example for running in an [headless mode](https://docs.pyvista.org/getting-started/installation#running-on-ci-services) you will need `libgl1-mesa-dev` and `xvfb` to be installed. For the installation of these packages we refer to [pyvista](https://docs.pyvista.org/getting-started/installation).
+To render plots of two-dimensional solutions (see, e.g. Figure A2) with `pyvista`, make sure to also satisfy it's dependencies. For example for running in an [headless mode](https://docs.pyvista.org/getting-started/installation#running-on-ci-services) you will need `libgl1-mesa-dev` and `xvfb` to be installed. For the installation of these packages we refer to [pyvista](https://docs.pyvista.org/getting-started/installation).
 
 
 #### Optional dependencies
