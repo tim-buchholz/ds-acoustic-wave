@@ -1,28 +1,26 @@
-#!/usr/bin/env python
 """\
-This file can be used to reproduce Figure 2 in the preprint
+This file can be used to reproduce Figure 3c in the preprint
 'A domain splitting method for the acoustic wave equation'
 Tim Buchholz, Marlis Hochbruck
 
-Usage: python3 scripts/figure2.py
+Usage: python3 scripts/figure3c.py
 """
+
 __author__ = "Tim Buchholz"
 __email__ = "tim.buchholz@kit.edu"
 
+
 import sys
+import re
 
 sys.path.append(".")
 sys.path.append("..")
 sys.path.append("../src")
 sys.path.append("src")
 
-from mpi4py import MPI
-import dolfinx as dfx
-from ProblemDataUFL import ProblemData
-import matplotlib.pyplot as plt
 
-
-from Experiments import rreplace, move_files_to_directory, check_folder
+from Experiments import *
+from Plotting import *
 
 USE_TIKZ = True
 try:
@@ -33,38 +31,51 @@ try:
 except ImportError:
     USE_TIKZ = False
 
-target_folder = "results/Figure2"
+dir_path = "Figure2/test_ell"
+check_folder(ERROR_FILE_PATH + "/Figure2")
+check_folder(ERROR_FILE_PATH + "/" + dir_path)
 
-check_folder(target_folder)
 
-mesh = dfx.mesh.create_unit_interval(MPI.COMM_WORLD, 300)
-V = dfx.fem.functionspace(mesh, ("Lagrange", 1))
-prob = ProblemData(125, V)
+ell_min = 1
+ell_max = 40
 
-u = dfx.fem.Function(V)
-u.interpolate(prob.dfExpression(prob.u0, V))
 
-v = dfx.fem.Function(V)
-v.interpolate(prob.dfExpression(prob.v0, V))
-grid_x = V.mesh.geometry.x[:, 0]
-
-RGBscale = lambda *args: tuple(1.0 / 255 * x for x in (args))
-KITred = RGBscale(160, 30, 40)
-KITblue = RGBscale(70, 100, 170)
-
-plt.figure(3, figsize=(8, 6))
-plt.plot(grid_x, u.x.array, color=KITred, linewidth=1.5, label="$u_h^0$")
-plt.plot(
-    grid_x,
-    1.0 / 20 * v.x.array,
-    color=KITblue,
-    linewidth=1.5,
-    label="$\\frac{1}{20} v_h^0$",
+csvfiles = ell_param_study(
+    problem_no=125,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids1D.DS_1D_2SD_distorted,
+    ell_min=ell_min,
+    ell_max=ell_max,
+    h=0.0005,
+    tau_max=0.01,
+    tau_min=0.0001,
+    num_taus=100,
+    T=5.0,
 )
-plt.legend()
-plt.ylim(-1.1, 1.1)
 
-if USE_TIKZ:
-    tex_file = f"{target_folder}/figure2.tex"
-    tikzplotlib.save(tex_file)
-plt.savefig(f"{target_folder}/figure2.svg")
+move_files_to_directory(csvfiles, dir_path)
+newfiles = [
+    rreplace(path, ERROR_FILE_PATH, ERROR_FILE_PATH + "/" + dir_path)
+    for path in csvfiles
+]
+
+a = 0.0
+b = 1.0
+h = 0.0005
+Omega = SplittedGrids1D.DS_1D_2SD_distorted(a, b, h, 1)
+np_mesh_Omega = Omega.V.mesh.geometry.x[:, 0]
+hmin = np.min(np.abs(np.diff(np_mesh_Omega)))
+hmax = np.max(np.abs(np.diff(np_mesh_Omega)))
+print(f"hmin = {hmin}, hmax = {hmax}")
+
+
+plot_tau_max_from_csv_files(
+    newfiles,
+    ylim=(0.8e-4, 1e-2),
+    hmin=hmin,
+    prefactor=0.62,
+    threshold=1e1,
+    fileformat=".svg",
+    target_dir=dir_path,
+)

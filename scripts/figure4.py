@@ -1,9 +1,9 @@
 """\
-This file can be used to reproduce Figure 4 in the preprint
+This file can be used to reproduce Figure 5 in the preprint
 'A domain splitting method for the acoustic wave equation'
 Tim Buchholz, Marlis Hochbruck
 
-Usage: python3 scripts/figure4.py
+Usage: python3 scripts/figure5.py
 """
 
 __author__ = "Tim Buchholz"
@@ -16,77 +16,264 @@ sys.path.append("..")
 sys.path.append("../src")
 sys.path.append("src")
 
-from mpi4py import MPI
-import dolfinx as dfx
+#####
+import Config
+
+Config.DEFAULT_SOLVING_TYP = Config.DIRECT
+##
+## while solving the systems with iterative solvers is perfectly possible,
+## the difference between CN and DS will get in an area where one sees effects
+## from the tolerances (even with tolerances dialed down to 10e-12).
+#####
+
 from Plotting import *
-from ProblemDataUFL import ProblemData
-import matplotlib as mpl
-import matplotlib.pyplot as plt
 from Experiments import *
 
-pyvista.OFF_SCREEN = True
+# KITcolors
+RGBscale = lambda *args: tuple(1.0 / 255 * x for x in (args))
+
+KITred = RGBscale(160, 30, 40)
+KITblue = RGBscale(70, 100, 170)
+KITgreen = RGBscale(0, 150, 130)
+KITyellow75 = RGBscale(250 * 0.75, 230 * 0.75, 20 * 0.75)
+KITpalegreen = RGBscale(130, 190, 60)
+KITdarkgreen = RGBscale(65, 120, 30)
+KITorange = RGBscale(220, 160, 30)
+KITbrown = RGBscale(160, 130, 50)
+KITlilac = RGBscale(160, 0, 120)
+KITcyanblue = RGBscale(80, 170, 230)
+KITseablue = RGBscale(50, 80, 140)
+KITblack = RGBscale(0, 0, 0)
+KITblack50 = RGBscale(128, 128, 128)
+KITdarkblue = RGBscale(35, 50, 120)
 
 dir_path = "Figure4"
-full_path = ERROR_FILE_PATH + "/" + dir_path
-check_folder(full_path)
-fileformat = ".svg"
-# The following function already generates the dessired snapshots
-Omega = SplittedGrids2D.DS_2D_4SD_cross_SQUARE(0, 1, 0.01, 8)
-time_points = np.array([0.0, 0.25, 0.475, 0.75, 1.0, 1.25, 1.475, 1.75])
-plot_exakt_sol(223, Omega.V, time_points, mode="2D_flat", dir_path=full_path)
-##
-##
-# for more control we can also use pyvista directly
-problem = ProblemData(223, Omega.V, wave_propagation_speed=1.0)
-u_exakt = problem.u_exakt
-v_exakt = problem.v_exakt
-sol = dfx.fem.Function(Omega.V)
-sol.interpolate(problem.dfExpression(u_exakt(2.0), Omega.V))
-try:
-    import pyvista
+check_folder(ERROR_FILE_PATH + "/" + dir_path)
 
-    name = "u"
-    cells, types, x = dfx.plot.vtk_mesh(Omega.V)
-    grid = pyvista.UnstructuredGrid(cells, types, x)
-    grid.point_data[name] = sol.x.array.real
-    grid.set_active_scalars(name)
-    plotter = pyvista.Plotter()
-    plotter.camera_position = "xy"
-    plotter.camera.position = (
-        plotter.camera.position[0] + 0.5,
-        plotter.camera.position[1] + 0.5,
-        plotter.camera.position[2] + 1.0,
-    )
-    plotter.camera.focal_point = (0.5, 0.5, -1.0)
-    actor = plotter.add_mesh(
-        grid,
-        scalars=name,
-        show_edges=False,
-        cmap="coolwarm",
-        clim=(-1.6, 1.6),
-        show_scalar_bar=False,
-    )
-    cb_clim = actor.mapper.lookup_table.GetTableRange()
-
-    cmap = mpl.cm.coolwarm
-    norm = mpl.colors.Normalize(vmin=cb_clim[0], vmax=cb_clim[1])
-
-    fig, ax = plt.subplots(figsize=(6, 0.5), layout="constrained")
-    fig.colorbar(
-        mpl.cm.ScalarMappable(norm=norm, cmap=cmap),
-        cax=ax,
-        orientation="horizontal",
-    )
-    plt.savefig(f"{ERROR_FILE_PATH}/{dir_path}/u000_cbar{fileformat}")
-
-    plotter.camera.tight()
-    if pyvista.OFF_SCREEN:
-        pyvista.start_xvfb(wait=0.01)
-        plotter.screenshot(f"{ERROR_FILE_PATH}/{dir_path}/{name}.png")
-    else:
-        plotter.show()
-
-except ModuleNotFoundError:
-    print("'pyvista' is required to visualise the solution")
-    print("Install 'pyvista' with pip: 'python3 -m pip install pyvista'")
 ###
+# Be aware, that in the following we will reproduce the lines one-by-one
+###
+
+### leapfrog
+print(f"=== Running leapfrog time convergence experiment ===")
+csvfile_lf = time_convergence(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=TimeIntegration.leapfrog,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    parallelize_series=True,
+    T=1.0,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_lf,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="^",
+    color=KITblack,
+    label="lf error",
+    plotting_folder=dir_path,
+)
+
+### CrankNicolson
+print(f"=== Running CrankNicolson time convergence experiment ===")
+csvfile_CN, CN_identifiers = time_convergence(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=TimeIntegration.CrankNicolson,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    parallelize_series=True,
+    T=1.0,
+    save_approximations=True,
+    return_identifiers=True,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_CN,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="x",
+    color=KITred,
+    label="CN error",
+    plotting_folder=dir_path,
+)
+
+###
+# Domain Splitting with ell = 4
+###
+print(f"=== Running DomainSplitting time convergence experiment (ell=4) ===")
+csvfile_DS4 = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=4,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    save_approximations=False,
+    T=1.0,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS4,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITorange,
+    label="$\\text{DS}_4$",
+    plotting_folder=dir_path,
+)
+
+csvfile_DS4CN = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=4,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    T=1.0,
+    reference_identifiers=CN_identifiers,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS4CN,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITorange,
+    fillstyle="full",
+    label="$\\text{DS}_4 - CN$",
+    plotting_folder=dir_path,
+)
+
+###
+# Domain Splitting with ell = 8
+###
+print(f"=== Running DomainSplitting time convergence experiment (ell=8) ===")
+csvfile_DS8 = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=8,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    save_approximations=False,
+    T=1.0,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS8,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITpalegreen,
+    label="$\\text{DS}_8$",
+    plotting_folder=dir_path,
+)
+
+csvfile_DS8CN = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=8,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    T=1.0,
+    reference_identifiers=CN_identifiers,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS8CN,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITpalegreen,
+    fillstyle="full",
+    label="$\\text{DS}_8 - CN$",
+    plotting_folder=dir_path,
+)
+
+
+###
+# Domain Splitting with ell = 16
+###
+print(f"=== Running DomainSplitting time convergence experiment (ell=16) ===")
+csvfile_DS16 = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=16,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    save_approximations=False,
+    T=1.0,
+)
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS16,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITseablue,
+    label="$\\text{DS}_{16}$",
+    plotting_folder=dir_path,
+)
+
+csvfile_DS16CN = time_convergence_batchwise(
+    problem_no=223,
+    SDclass=SpaceDiscretization.FEM_ml,
+    TIclass=DomainSplitting.DomainSplitting,
+    SGclass=SplittedGrids2D.DS_2D_16SD_cross_SQUARE,
+    h=0.001,
+    ell=16,
+    tau_max=0.05,
+    tau_min=0.0005,
+    num_taus=16,
+    batchsize=4,
+    T=1.0,
+    reference_identifiers=CN_identifiers,
+)
+
+single_line_combined_convergence_from_csv(
+    csv_file=csvfile_DS16CN,
+    predicted_prefactor=1e3,
+    ylim=(1e-11, 1e1),
+    figsize=(8, 3),
+    marker="s",
+    color=KITseablue,
+    fillstyle="full",
+    label="$\\text{DS}_{16} - CN$",
+    plotting_folder=dir_path,
+)
+
+
+print("=== Plot done ===")
+print(f"=== Continue with next ell ===")
+print(f"=== Script finished ===")
