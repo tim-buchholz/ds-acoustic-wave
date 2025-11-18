@@ -14,7 +14,7 @@ Within this project we constructed, analyzed and implemented a non-iterative dom
 
 [![Pipeline](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/pipeline.svg)](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave.gitlab-ci.yml)
 
-![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/coverage.svg?job=test-coverage-v0.9)
+![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/coverage.svg?job=test-coverage-v0.10)
 
 
 The pipeline is testing with dolfinx=0.10.0.post1 (current latest stable).
