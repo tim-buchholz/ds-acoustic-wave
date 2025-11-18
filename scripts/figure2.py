@@ -51,7 +51,7 @@ csvfiles = ell_param_study(
     tau_max=0.01,
     tau_min=0.0001,
     num_taus=100,
-    T=5.0,
+    T=5.0
 )
 
 move_files_to_directory(csvfiles, dir_path)

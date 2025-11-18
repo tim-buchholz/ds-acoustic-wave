@@ -142,7 +142,7 @@ class leapfrog(TimeIntegratorWave):
             )
             * self.space_discretization.stiffness_measure
         )
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
     def assemble_space_discretization(self) -> None:
         self.space_discretization.assemble(self.V, self.problem.c, [self.bc])
@@ -227,7 +227,7 @@ class CrankNicolson(TimeIntegratorWave):
             )
             * self.space_discretization.stiffness_measure
         )
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
     def assemble_space_discretization(self) -> None:
         self.space_discretization.assemble(self.V, self.problem.c, [self.bc])
@@ -317,7 +317,7 @@ class CrankNicolson2(CrankNicolson):
             )
             * self.space_discretization.stiffness_measure
         )
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
         self.qn_p = dfx.fem.Function(self.V)
         self.rhs_p = dfx.fem.form(
@@ -333,7 +333,7 @@ class CrankNicolson2(CrankNicolson):
                 * self.space_discretization.stiffness_measure
             )
         )
-        self.b_p = PETSC_PATH.create_vector(self.rhs_p)
+        self.b_p = PETSC_PATH.create_vector(self.V)
 
     def step(self, tn, tau, qn, pn, bc, pred_bc_p=None):
         self.F_tn.t.value = tn

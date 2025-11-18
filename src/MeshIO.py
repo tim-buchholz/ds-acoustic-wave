@@ -21,8 +21,8 @@ except ModuleNotFoundError as e:
 def custom_1Dmesh_from_np(np_mesh):
     # see https://fenicsproject.discourse.group/t/mesheditor-equivalent/7917
     N = np_mesh.size
-    gdim, shape, degree = 1, "interval", 1
-    cell = ufl.Cell(shape, geometric_dimension=gdim)
+    gdim, name, degree = 1, "interval", 1
+    cell = ufl.Cell(name)
     domain = ufl.Mesh(ufl.VectorElement("Lagrange", cell, degree))
     x = np_mesh.reshape((N, 1))
     cells = np.array([[i - 1, i] for i in range(1, N)], dtype=np.int64)
@@ -35,8 +35,8 @@ def custom_1Dmesh_from_np(np_mesh):
 
 
 def custom_2Dmesh_from_np(np_mesh, cells):
-    gdim, shape, degree = 2, "triangle", 1
-    cell = ufl.Cell(shape, geometric_dimension=gdim)
+    gdim, name, degree = 2, "triangle", 1
+    cell = ufl.Cell(name)
     domain = ufl.Mesh(ufl.VectorElement("Lagrange", cell, degree))
 
     mesh = dfx.mesh.create_mesh(MPI.COMM_WORLD, cells, np_mesh[:, :gdim], domain)

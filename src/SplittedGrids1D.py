@@ -216,17 +216,12 @@ class DS_1D_2SD_np_mesh(DS_reg):
     @classmethod
     def generate_interval_mesh_from_vertices(cls, vertices, communicator):
         N = vertices.size
-        gdim, shape, degree = 1, "interval", 1
-        if dfx.__version__ < "0.8.0":
-            cell = ufl.Cell(shape, geometric_dimension=gdim)
-            domain = ufl.Mesh(ufl.VectorElement("Lagrange", cell, degree))
-        else:
-            cell_type = dfx.mesh.CellType.interval
-            domain = ufl.Mesh(basix.ufl.element("Lagrange",cell_type.name, 1, shape=(gdim,)))
+        gdim, name, degree = 1, "interval", 1
+        cell_type = dfx.mesh.CellType.interval
+        domain = ufl.Mesh(basix.ufl.element("Lagrange",cell_type.name, 1, shape=(gdim,)))
         x = vertices.reshape((N, 1))
         cells = np.array([[i - 1, i] for i in range(1, N)], dtype=np.int64)
-
-        mesh = dfx.mesh.create_mesh(communicator, cells, x, domain)
+        mesh = dfx.mesh.create_mesh(comm=communicator, cells=cells, e=domain, x=x)
         return mesh
 
 
