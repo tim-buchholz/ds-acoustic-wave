@@ -23,12 +23,12 @@ The pipeline is testing with dolfinx=0.10.0.post1 (current latest stable).
 
 The code is written in python3 and uses the software packages
     
-*   [FEniCSx](https://fenicsproject.org/), Version 0.10.0
-*   [petsc4py](petsc=3.22.2), Version 3.22.2
+*   [FEniCSx](https://fenicsproject.org/), Version 0.10.0r1
+*   [petsc4py](petsc=3.22.2), Version 3.24.1
 *   [gmsh](https://gmsh.info/), Version 4.13.1
-*   [h5py](https://www.h5py.org/), Version 3.12.1
-*   [pyvista](https://pyvista.org/), Version 0.44.2
-*   [pandas](https://pandas.pydata.org/), Version 2.2.3
+*   [h5py](https://www.h5py.org/), Version 3.15.1
+*   [pyvista](https://pyvista.org/), Version 0.46.4
+*   [pandas](https://pandas.pydata.org/), Version 2.3.3
 
 
 and the usual scientific software stack (numpy, scipy, matplotlib ...). Any reasonable new distribution works. 
