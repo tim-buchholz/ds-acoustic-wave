@@ -14,10 +14,10 @@ stages:
       paths:
         - .cache/
 
-.test_template_v0.9:
+.test_template_v0.10:
   extends: .test_template_latest
   image:
-    name: dolfinx/dolfinx:v0.9.0r1
+    name: dolfinx/dolfinx:v0.10.0-r1
     entrypoint: [""]
   cache:
     - key: cache-$CI_COMMIT_REF_SLUG
@@ -28,46 +28,46 @@ stages:
         - .cache/
 
 ### Tests für lates ###
-test-unittest-v0.9:
-  extends: .test_template_v0.9
+test-unittest-v0.10:
+  extends: .test_template_v0.10
   script:
     - echo "Starting unit tests"
     - ls -al
     - echo "Test code"
     - pytest tests/unit_tests.py
 
-test-tutorialtest-v0.9:
-  extends: .test_template_v0.9
+test-tutorialtest-v0.10:
+  extends: .test_template_v0.10
   script:
     - echo "Starting tests against FEniCSx tutorial"
     - ls -al
     - echo "Test code against https://jsdokken.com/dolfinx-tutorial/index.html"
     - pytest tests/tutorial_tests.py
 
-test-integrationtest-v0.9:
-  extends: .test_template_v0.9
+test-integrationtest-v0.10:
+  extends: .test_template_v0.10
   script:
     - echo "Starting time-integration tests (simple local and global time convergence)"
     - ls -al
     - pytest tests/integration_tests.py
 
-test-spaceconvergence-v0.9:
-  extends: .test_template_v0.9
+test-spaceconvergence-v0.10:
+  extends: .test_template_v0.10
   script:
     - echo "Starting space convergence tests"
     - ls -al
     - pytest tests/space_convergence_tests.py
 
-test-DG-v0.9:
-  extends: .test_template_v0.9
+test-DG-v0.10:
+  extends: .test_template_v0.10
   script:
     - echo "Starting tests on DG discretizations"
     - ls -al
     - pytest tests/test_DG.py
 
 # test coverage
-test-coverage-v0.9:
-  extends: .test_template_v0.9
+test-coverage-v0.10:
+  extends: .test_template_v0.10
   script:
     # - echo "Installing pytest-cov"
     # - pip3 install pytest-cov

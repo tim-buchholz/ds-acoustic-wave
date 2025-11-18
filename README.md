@@ -17,13 +17,13 @@ Within this project we constructed, analyzed and implemented a non-iterative dom
 ![coverage](https://gitlab.kit.edu/tim.buchholz/ds-acoustic-wave/badges/main/coverage.svg?job=test-coverage-v0.9)
 
 
-The pipeline is testing with dolfinx=0.9.0.post1 (current latest stable).
+The pipeline is testing with dolfinx=0.10.0.post1 (current latest stable).
 
 ## Requirements
 
 The code is written in python3 and uses the software packages
     
-*   [FEniCSx](https://fenicsproject.org/), Version 0.9.0
+*   [FEniCSx](https://fenicsproject.org/), Version 0.10.0
 *   [petsc4py](petsc=3.22.2), Version 3.22.2
 *   [gmsh](https://gmsh.info/), Version 4.13.1
 *   [h5py](https://www.h5py.org/), Version 3.12.1

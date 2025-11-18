@@ -20,7 +20,7 @@ and then following the steps in the interactive installation.
   - `conda create -n fenicsx-env`
   - `conda activate fenicsx-env`
 - install the packages from *requirements.txt*:
-  - `conda install --file requirements.tx`
+  - `conda install --file requirements.txt`
 
 
 ## Alternative setup 
