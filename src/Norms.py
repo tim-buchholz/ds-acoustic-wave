@@ -165,7 +165,7 @@ def error_norm(
     # is a ufl expression or a python lambda function
     u_ex_W = dfx.fem.Function(W)
     if isinstance(u_ex, ufl.core.expr.Expr):
-        u_expr = dfx.fem.Expression(u_ex, W.element.interpolation_points())
+        u_expr = dfx.fem.Expression(u_ex, W.element.interpolation_points)
         u_ex_W.interpolate(u_expr)
     else:
         u_ex_W.interpolate(u_ex)
@@ -194,7 +194,7 @@ def error_infinity(
     u_ex_V = dfx.fem.Function(u_h.function_space)
     if isinstance(u_ex, ufl.core.expr.Expr):
         u_expr = dfx.fem.Expression(
-            u_ex, u_h.function_space.element.interpolation_points()
+            u_ex, u_h.function_space.element.interpolation_points
         )
         u_ex_V.interpolate(u_expr)
     else:

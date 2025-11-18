@@ -383,11 +383,11 @@ class ProblemData:
 
             kappa_left = dfx.fem.Expression(
                 dfx.fem.Constant(V.mesh, PETSc.ScalarType(kappa_left)),
-                V.element.interpolation_points(),
+                V.element.interpolation_points,
             )
             kappa_right = dfx.fem.Expression(
                 dfx.fem.Constant(V.mesh, PETSc.ScalarType(kappa_right)),
-                V.element.interpolation_points(),
+                V.element.interpolation_points,
             )
 
             kappa = dfx.fem.Function(V)
@@ -475,10 +475,10 @@ class ProblemData:
         if str(type(ufl_expr)) == "<class 'function'>":
             return ufl_expr
         elif ufl_expr.__nonzero__():
-            return dfx.fem.Expression(ufl_expr, V.element.interpolation_points())
+            return dfx.fem.Expression(ufl_expr, V.element.interpolation_points)
         else:
             return dfx.fem.Expression(
-                dfx.fem.Constant(V.mesh, 0.0), V.element.interpolation_points()
+                dfx.fem.Constant(V.mesh, 0.0), V.element.interpolation_points
             )
 
 
