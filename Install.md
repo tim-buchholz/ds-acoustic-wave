@@ -26,7 +26,7 @@ and then following the steps in the interactive installation.
 ## Alternative setup 
 In rare cases, depending on the underlying distribution, conda might fail to reproduce the environment. In this case it is possible to re-create the environment using 
 
-  - ``conda install -c conda-forge adios2 fenics-dolfinx==0.9.0 mpich pyvista scipy gmsh python-gmsh h5py pandas matplotlib==3.5 tikzplotlib scienceplots``
+  - ``conda install -c conda-forge adios2 fenics-dolfinx==0.10.0 mpich pyvista scipy gmsh python-gmsh h5py pandas``
 
 conda will try to resolve the dependencies on your underlying distribution.
 
