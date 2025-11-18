@@ -56,7 +56,11 @@ class TestFEM_stationary(unittest.TestCase):
         a = ufl.dot(ufl.grad(u), ufl.grad(v)) * ufl.dx
         L = f * v * ufl.dx
         problem = PETSC_PATH.LinearProblem(
-            a, L, bcs=[bc], petsc_options={"ksp_type": "preonly", "pc_type": "lu"}
+            a,
+            L,
+            bcs=[bc],
+            petsc_options={"ksp_type": "preonly", "pc_type": "lu"},
+            petsc_options_prefix="basic_LP",
         )
         uh = problem.solve()
 
@@ -72,7 +76,7 @@ class TestFEM_stationary(unittest.TestCase):
         uD = dfx.fem.Function(V)
         x = ufl.SpatialCoordinate(domain)
         u_ex = 1 + x[0] ** 2 + 2 * x[1] ** 2
-        uD.interpolate(dfx.fem.Expression(u_ex, V.element.interpolation_points()))
+        uD.interpolate(dfx.fem.Expression(u_ex, V.element.interpolation_points))
         f = -ufl.div(ufl.grad(u_ex))
 
         u = ufl.TrialFunction(V)
@@ -93,7 +97,7 @@ class TestFEM_stationary(unittest.TestCase):
             -ufl.inner(n, ufl.grad(v)) * uD * ufl.ds
             + alpha / h * ufl.inner(uD, v) * ufl.ds
         )
-        problem = PETSC_PATH.LinearProblem(a, L)
+        problem = PETSC_PATH.LinearProblem(a, L, petsc_options_prefix='basic_LP')
         uh = problem.solve()
 
         error_form = dfx.fem.form(ufl.inner(uh - uD, uh - uD) * ufl.dx)
@@ -119,7 +123,7 @@ class TestFEM_stationary(unittest.TestCase):
         f.x.array[:] = -6
         v = ufl.TestFunction(Omega.V)
         L = dfx.fem.form(f * v * ufl.dx)
-        b = PETSC_PATH.create_vector(L)
+        b = PETSC_PATH.create_vector(Omega.V)
         # with b.localForm() as loc_b:
         #    loc_b.set(0)
         PETSC_PATH.assemble_vector(b, L)
@@ -199,7 +203,7 @@ class TestFEM_HEAT(unittest.TestCase):
 
         A = PETSC_PATH.assemble_matrix(a, bcs=[bc])
         A.assemble()
-        b = PETSC_PATH.create_vector(L)
+        b = PETSC_PATH.create_vector(V)
         uh = dfx.fem.Function(V)
 
         solver = PETSc.KSP().create(domain.comm)
@@ -260,7 +264,7 @@ class TestFEM_HEAT(unittest.TestCase):
 
         f = dfx.fem.Constant(mesh, self.beta - 2 - 2 * self.alpha)
         v = ufl.TestFunction(Omega.V)
-        b = PETSC_PATH.create_vector(dfx.fem.form(f * v * ufl.dx))
+        b = PETSC_PATH.create_vector(Omega.V)
         uh = dfx.fem.Function(Omega.V)
 
         # MassMatrix = PETSC_PATH.assemble_matrix(fem.mass_form, bcs=[])

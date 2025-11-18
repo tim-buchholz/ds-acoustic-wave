@@ -6,6 +6,7 @@ from petsc4py import PETSc
 from typing import Callable
 import Projections
 from Config import DOF_TOLERANCE
+from packaging.version import Version
 
 
 def norm_L2(V: dfx.fem.function.Function, u: dfx.fem.function.Function):
@@ -50,7 +51,7 @@ def norm_Hminus1(
 
     bc = dfx.fem.dirichletbc(zero, boundary_dofs, V)
     problem = dfx.fem.petsc.LinearProblem(
-        lapl, rhs, bcs=[bc], petsc_options={"ksp_type": "preonly", "pc_type": "lu"}
+        lapl, rhs, bcs=[bc], petsc_options={"ksp_type": "preonly", "pc_type": "lu"}, petsc_options_prefix='error_problem'
     )
     invlapl_p1 = problem.solve()
 
@@ -65,7 +66,7 @@ def error_norm_ref(
     nnm_interpolate: bool = False,
 ):
     # Create higher order function space
-    if dfx.__version__ < "0.8.0":
+    if Version(dfx.__version__) < Version("0.8.0"):
         degree_ref = u_ref.function_space.ufl_element().degree()
         family_ref = u_ref.function_space.ufl_element().family()
     else:
@@ -76,7 +77,7 @@ def error_norm_ref(
     W = dfx.fem.functionspace(mesh_ref, (family_ref, degree_ref + degree_raise))
     # Interpolate approximate solution
     u_W = dfx.fem.Function(W)
-    if dfx.__version__ < "0.8.0":
+    if Version(dfx.__version__) < Version("0.8.0"):
         degree = uh.function_space.ufl_element().degree()
         family = uh.function_space.ufl_element().family()
     else:
@@ -147,7 +148,7 @@ def error_norm(
     degree_raise=2,
 ):
     # Create higher order function space
-    if dfx.__version__ < "0.8.0":
+    if Version(dfx.__version__) < Version("0.8.0"):
         degree = uh.function_space.ufl_element().degree()
         family = uh.function_space.ufl_element().family()
     else:

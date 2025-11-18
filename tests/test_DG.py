@@ -41,7 +41,7 @@ from typing import Union
 from Matrices import sum_rows_to_diagonal, get_scipy_sparse_matrix, is_diagonal_matrix
 import warnings
 from DolfinVersion import DIRICHLET_BC_TYPE, FUNCTION_SPACE
-
+from packaging.version import Version
 from pathlib import Path
 
 cache_dir = f"{str(Path.cwd())}./cache"
@@ -63,9 +63,9 @@ class TestFEniCSx(unittest.TestCase):
         self.f = dfx.fem.Function(V)
 
     def test_dfx_version(self):
-        self.assertGreaterEqual(dfx.__version__, "0.5.2")
+        self.assertGreaterEqual(Version(dfx.__version__), Version("0.5.2"))
 
-        if dfx.__version__ < "0.6.0":
+        if Version(dfx.__version__) < Version("0.6.0"):
             warnings.warn(
                 "Versions >= 0.6.0 are preferred, subdomain dofmaps might be slow in 0.5.2"
             )

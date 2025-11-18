@@ -104,11 +104,11 @@ class DummyProblemData:
 
     def dfExpression(self, ufl_expr, V):
         try:
-            return dfx.fem.Expression(ufl_expr, V.element.interpolation_points())
+            return dfx.fem.Expression(ufl_expr, V.element.interpolation_points)
         except AttributeError as e:
             print(e)
         return dfx.fem.Expression(
-            dfx.fem.Constant(V.mesh, 0.0), V.element.interpolation_points()
+            dfx.fem.Constant(V.mesh, 0.0), V.element.interpolation_points
         )
 
 

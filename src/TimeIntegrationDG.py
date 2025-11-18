@@ -243,7 +243,7 @@ class CrankNicolsonDG(TimeIntegratorWaveDG):
             + self.tau_ufl / 2 * (_bc_term)  # treat boundary term as the inhomogeneity
         )
 
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
     def assemble_space_discretization(self) -> None:
         self.space_discretization.assemble(self.V, self.problem.c)
@@ -370,7 +370,7 @@ class leapfrogDG(TimeIntegratorWaveDG):
             + self.tau_ufl / 2 * _bc_term  # treat boundary term as the inhomogeneity
         )
 
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
     def assemble_space_discretization(self) -> None:
         self.space_discretization.assemble(self.V, self.problem.c)
@@ -547,7 +547,7 @@ class leapfrogDG2(TimeIntegratorWaveDG):
             + self.tau_ufl**2 / 4 * _bc_term  # treat boundary term as the inhomogeneity
         )
 
-        self.b = PETSC_PATH.create_vector(self.rhs_form)
+        self.b = PETSC_PATH.create_vector(self.V)
 
     def assemble_space_discretization(self) -> None:
         self.space_discretization.assemble(self.V, self.problem.c)
