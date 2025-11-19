@@ -66,12 +66,13 @@ def error_norm_ref(
     nnm_interpolate: bool = False,
 ):
     # Create higher order function space
-    if Version(dfx.__version__) < Version("0.8.0"):
-        degree_ref = u_ref.function_space.ufl_element().degree()
-        family_ref = u_ref.function_space.ufl_element().family()
+    dg = u_ref.function_space.ufl_element().discontinuous
+    family_name_ref = u_ref.function_space.ufl_element().family_name
+    if dg and family_name_ref == "P":
+        family_ref = "DG"
     else:
-        degree_ref = u_ref.function_space.ufl_element().degree
         family_ref = u_ref.function_space.ufl_element().element_family
+    degree_ref = u_ref.function_space.ufl_element().degree
     mesh_ref = u_ref.function_space.mesh
     V = dfx.fem.functionspace(mesh_ref, (family_ref, degree_ref))
     W = dfx.fem.functionspace(mesh_ref, (family_ref, degree_ref + degree_raise))
@@ -148,12 +149,13 @@ def error_norm(
     degree_raise=2,
 ):
     # Create higher order function space
-    if Version(dfx.__version__) < Version("0.8.0"):
-        degree = uh.function_space.ufl_element().degree()
-        family = uh.function_space.ufl_element().family()
+    dg = uh.function_space.ufl_element().discontinuous
+    family_name = uh.function_space.ufl_element().family_name
+    if dg and family_name == "P":
+        family = "DG"
     else:
-        degree = uh.function_space.ufl_element().degree
         family = uh.function_space.ufl_element().element_family
+    degree = uh.function_space.ufl_element().degree
 
     mesh = uh.function_space.mesh
     V = dfx.fem.functionspace(mesh, (family, degree))
