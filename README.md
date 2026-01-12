@@ -133,6 +133,41 @@ Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provi
     <img src="./results/Figure5/series::TimeIntegrator=DomainSplitting::problem=223::domain=DS_2D_20SD_strip_SQUARE::a=0.0::b=1.0::h=0.001::ell=8::N=20::sd=FEM_ml::fem=Lagrange-deg1::T=1.0::vsRef=CN.svg">
 </details>
 
+### Figure 6:
+The images are purely produced with tikz. The files can be found in `results/Figure6`.
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure6/figure6a.svg">
+    <img src="./results/Figure6/figure6b.svg">
+</details>
+
+### Figure 7:
+The image is created using pyvista, by running the following script:
+```bash
+    mpirun -np 4 python3 parallel/parallel/plot_partition.py
+```
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure7/partition.svg">
+</details>
+
+### Figure 8 & Table 2:
+Every data point in the plot and each timing in the table correspond to a single parallel simulation. To perform any of the parallel scripts, first the preprocessing script `submeshing.py` has to be called 
+```bash
+    mpirun -np 8 python3 parallel/parallel/submeshing.py 0.0005 1 4
+```
+We refer to the CLI definition of `submeshing.py` or to one of the `.sh` files within the folder `parallel` for a parameter description. After that one can perform a simulation by simply running one or the following scripts
+```bash
+mpirun -np 8 python3 parallel/parallel/DomainSplitting.py $TAU $T --rhs mms --ic mms
+mpirun -np 8 python3 parallel/parallel/CrankNicolson.py $TAU $T --rhs mms --ic mms
+mpirun -np 8 python3 parallel/parallel/Leapfrog.py $TAU $T --rhs mms --ic mms
+```
+The experiment is automatically logged into the `log` folder, including timing and error calculation. Moreover, the solution is stored to the `solution` folder.
+Setting all experiments together should provide the following convergenc eplot
+
+<details><summary>Click to expand</summary>
+    <img src="./results/Figure8/convergencePlot1.svg">
+</details>
+
+
 ## Additional figures (not contained in the current version of the paper)
 
 ### Figure A1:
@@ -213,7 +248,8 @@ Moreover, the corresponding `.csv` and (if possible) `.tex` files are also provi
 
 ## Acknowledgments
 This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research
-Foundation) — Project-ID 258734477 — CRC 1173.
+Foundation) — Project-ID 258734477 — CRC 1173. The authors acknowledge
+support by the state of Baden-Württemberg through bwHPC.
 
 <!-- ### .pdf to .svg conversion
 is possible via inkscape: 
